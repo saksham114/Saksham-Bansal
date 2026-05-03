@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saksham Bansal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #0f0f0f;
+      --border: #1c1c1c;
+      --muted: #3a3a3a;
+      --text-dim: #666;
+      --text-mid: #999;
+      --text: #d8d4cc;
+      --text-bright: #f0ece4;
+      --accent: #c8b89a;
+      --accent-glow: rgba(200, 184, 154, 0.12);
+      --red: #c04a2e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 3rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,8,8,0.9);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-bright);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-bright); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(80px, 18vw, 260px);
+      font-weight: 800;
+      color: rgba(255,255,255,0.018);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -0.04em;
+      user-select: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 7.5rem);
+      font-weight: 800;
+      color: var(--text-bright);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-name span {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      font-size: 1.25rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      margin-bottom: 3rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 2px;
+    }
+
+    .hero-cta {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      padding: 0.7rem 1.5rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .hero-cta:hover { opacity: 0.85; }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 60px;
+      background: var(--muted);
+    }
+
+    /* WHAT I BUILD */
+    .build-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .build-card {
+      background: var(--bg);
+      padding: 2.5rem;
+      transition: background 0.25s;
+    }
+
+    .build-card:hover {
+      background: var(--surface);
+    }
+
+    .build-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .build-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .build-desc {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+    }
+
+    /* WORK */
+    .work-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0 3rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .work-item:first-of-type { padding-top: 0; }
+    .work-item:last-of-type { border-bottom: none; }
+
+    .work-meta {
+      padding-top: 0.25rem;
+    }
+
+    .work-company {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-bright);
+      margin-bottom: 0.35rem;
+    }
+
+    .work-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .work-badge {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(200,184,154,0.3);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    .work-role {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .work-body {
+      color: var(--text-mid);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .work-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+    }
+
+    /* PROJECTS */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .project-card {
+      background: var(--bg);
+      padding: 3rem;
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover { background: var(--surface); }
+
+    .project-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .project-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .project-card.featured .project-title {
+      font-size: 2.2rem;
+    }
+
+    .project-desc {
+      color: var(--text-mid);
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-outcomes {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-outcomes li {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .project-outcomes li::before {
+      content: '→';
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .project-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.2s;
+    }
+
+    .project-link:hover { gap: 0.9rem; }
+
+    .project-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.9;
+    }
+
+    .code-accent { color: var(--accent); }
+    .code-bright { color: var(--text-bright); }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .skill-item {
+      background: var(--bg);
+      padding: 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .skill-item:hover {
+      background: var(--surface);
+      color: var(--text-bright);
+    }
+
+    /* CONTACT */
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .contact-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--text-bright);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-heading em {
+      font-style: italic;
+      color: var(--accent);
+      font-family: 'EB Garamond', Georgia, serif;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    .contact-link-row:hover { color: var(--text-bright); }
+
+    .contact-link-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-link-value {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .contact-arrow {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .f-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    footer .f-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+    .hero-name    { animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-desc    { animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-meta    { animation: fadeUp 0.6s 0.3s ease both; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .work-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Saksham Bansal</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-text">BUILDER</div>
+    <div class="hero-eyebrow">Co-Founder &amp; CTO · Ask Numen · Delhi, India</div>
+    <h1 class="hero-name">Saksham<br><span>Bansal</span></h1>
+    <p class="hero-desc">
+      I build AI systems that make consequential decisions — before brands spend money, ship campaigns, or bet on the wrong market.
+    </p>
+    <div class="hero-meta">
+      <span class="hero-tag">AI / D2C</span>
+      <span class="hero-tag">Next.js · Python · GPT-4</span>
+      <a href="#contact" class="hero-cta">Get in touch →</a>
+    </div>
+  </div>
+
+  <!-- WHAT I BUILD -->
+  <section id="what">
+    <div class="section-label">What I build</div>
+    <div class="build-grid">
+      <div class="build-card">
+        <div class="build-number">01</div>
+        <div class="build-title">Pre-production AI Prediction Engines</div>
+        <div class="build-desc">Systems that tell brands which ad wins, which market to target, and which creative to kill — before a single rupee is spent testing.</div>
+      </div>
+      <div class="build-card">
+        <div class="build-number">02</div>
+        <div class="build-title">Retention & Lifecycle Automation</div>
+        <div class="build-desc">End-to-end behavioural automation across email and WhatsApp — welcome flows, browse abandon, cart recovery, post-purchase sequences.</div>
+      </div>
+      <div class="build-card">
+        <div class="build-number">03</div>
+        <div class="build-title">Brand Intelligence Systems</div>
+        <div class="build-desc">AI-powered brand operating layers that synthesise market data, consumer psychology, and creative performance into a single compounding intelligence.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-label">Experience</div>
+
+    <div class="work-item">
+      <div class="work-meta">
+        <div class="work-company">Ask Numen</div>
+        <div class="work-period">Feb 2026 — Present</div>
+        <div class="work-badge">Current</div>
+      </div>
+      <div>
+        <div class="work-role">Co-Founder &amp; CTO</div>
+        <p class="work-body">
+          Architecting Ask Numen's core prediction engine — a pre-production intelligence system for D2C brands built directly on top of Meta's market infrastructure. The system runs synthetic consumer panels of 10,000+ personas, scores ad creative against segment-specific psychology, and predicts conversion outcomes before brands test in market. Responsible for the full technical stack: model design, data pipelines, API architecture, and the proprietary submarket identification engine.
+        </p>
+        <div class="work-tags">
+          <span class="work-tag">Python</span>
+          <span class="work-tag">Next.js</span>
+          <span class="work-tag">GPT-4o</span>
+          <span class="work-tag">Meta API</span>
+          <span class="work-tag">Synthetic Panels</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="work-meta">
+        <div class="work-company">Independent</div>
+        <div class="work-period">Jun 2025 — Jan 2026</div>
+        <div class="work-badge">AI Consulting</div>
+      </div>
+      <div>
+        <div class="work-role">AI Consultant &amp; Systems Builder</div>
+        <p class="work-body">
+          Worked directly with D2C brands as an independent AI consultant, designing and deploying full-stack automation and intelligence systems. Built a complete Brand Brain system for <strong style="color: var(--text)">OjoLife</strong> — a layered AI intelligence architecture that unified consumer segmentation, creative direction, and platform strategy into a single compounding system. Delivered an equivalent system for <strong style="color: var(--text)">Zozifills</strong>, including market mapping, hook-scoring infrastructure, and automated funnel logic.
+        </p>
+        <div class="work-tags">
+          <span class="work-tag">Brand Intelligence</span>
+          <span class="work-tag">Automation</span>
+          <span class="work-tag">GPT-4o</span>
+          <span class="work-tag">Klaviyo</span>
+          <span class="work-tag">WhatsApp (WATI)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="work-meta">
+        <div class="work-company">Freelance</div>
+        <div class="work-period">Jul 2024 — Aug 2025</div>
+        <div class="work-badge">Retention</div>
+      </div>
+      <div>
+        <div class="work-role">Retention &amp; Funnel Consultant</div>
+        <p class="work-body">
+          Built retention automation systems for D2C brands. Designed customer journey flows and deployed behavioural trigger sequences across email and WhatsApp channels using Klaviyo, WATI, and Zoho CRM.
+        </p>
+        <div class="work-tags">
+          <span class="work-tag">Klaviyo</span>
+          <span class="work-tag">WATI</span>
+          <span class="work-tag">Zoho CRM</span>
+          <span class="work-tag">D2C</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="work-meta">
+        <div class="work-company">CodingZen</div>
+        <div class="work-period">Mar 2024 — Jan 2025</div>
+        <div class="work-badge">Part-time</div>
+      </div>
+      <div>
+        <div class="work-role">App Developer &amp; Python Specialist</div>
+        <p class="work-body">
+          Designed and delivered the complete Python and app development curriculum for students across Australia, Canada, UAE, and the United States. Taught fundamentals through to applied data and automation projects.
+        </p>
+        <div class="work-tags">
+          <span class="work-tag">Python</span>
+          <span class="work-tag">Curriculum Design</span>
+          <span class="work-tag">App Development</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Selected Projects</div>
+    <div class="project-grid">
+
+      <div class="project-card featured">
+        <div>
+          <div class="project-eyebrow">Ask Numen · 2026</div>
+          <div class="project-title">Pre-Production Ad Intelligence System</div>
+          <p class="project-desc">
+            The core engine behind Ask Numen. A prediction system that tells D2C brands whether their ad will work — before they shoot it, script it, or spend a rupee testing it. Built on a proprietary submarket identification layer and a synthetic consumer panel simulation engine.
+          </p>
+          <ul class="project-outcomes">
+            <li>10,000+ synthetic consumer personas scored per prediction run</li>
+            <li>Segment-specific ad scoring — not generic attention benchmarks</li>
+            <li>Compounding Brand Brain layer that improves with every campaign</li>
+            <li>Built directly on top of Meta's market infrastructure</li>
+          </ul>
+          <a class="project-link" href="https://asknumen.com" target="_blank">Visit Ask Numen →</a>
+        </div>
+        <div class="project-visual">
+          <span class="code-accent">// Brand Brain · OjoLife · Active</span><br><br>
+          <span class="code-bright">primary_segment</span>: F 28–36 · Urban<br>
+          <span class="code-bright">buying_trigger</span>: Trust + ingredient proof<br>
+          <span class="code-bright">winning_hook</span>: Problem-first · 0–3s urgency<br>
+          <span class="code-bright">platform_fit</span>: IG Reels &gt; Meta Feed<br><br>
+          <span class="code-accent">// Prediction loops: 38</span><br>
+          <span class="code-accent">// Accuracy: improving</span><br><br>
+          <span style="color: var(--muted)">next: funnel intelligence activating</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-eyebrow">OjoLife · AI Consulting · 2025</div>
+        <div class="project-title">Brand Brain System</div>
+        <p class="project-desc">
+          Designed and deployed a full AI intelligence architecture for OjoLife — a D2C skincare brand. The system synthesised consumer segmentation, creative direction, platform strategy, and automation into a unified, compounding operating layer.
+        </p>
+        <ul class="project-outcomes">
+          <li>Market segmentation engine with behavioural modelling</li>
+          <li>Hook and creative scoring infrastructure</li>
+          <li>Lifecycle automation across email and WhatsApp</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-eyebrow">Zozifills · AI Consulting · 2025</div>
+        <div class="project-title">Brand Intelligence &amp; Funnel Architecture</div>
+        <p class="project-desc">
+          End-to-end brand intelligence system for Zozifills. Delivered market mapping, automated hook-scoring, and full funnel logic — giving the brand a clear picture of its real segment before paid spend.
+        </p>
+        <ul class="project-outcomes">
+          <li>Consumer market mapping with segment identification</li>
+          <li>Automated creative hook-scoring pipeline</li>
+          <li>Full funnel and retention automation setup</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="section-label">Technical Stack</div>
+    <div class="skills-grid">
+      <div class="skill-item">Python</div>
+      <div class="skill-item">Next.js</div>
+      <div class="skill-item">GPT-4o</div>
+      <div class="skill-item">Meta API</div>
+      <div class="skill-item">OpenAI API</div>
+      <div class="skill-item">Klaviyo</div>
+      <div class="skill-item">WATI</div>
+      <div class="skill-item">Zoho CRM</div>
+      <div class="skill-item">Node.js</div>
+      <div class="skill-item">REST APIs</div>
+      <div class="skill-item">Prompt Engineering</div>
+      <div class="skill-item">AI Systems Design</div>
+      <div class="skill-item">D2C Growth</div>
+      <div class="skill-item">Retention Automation</div>
+      <div class="skill-item">Data Modelling</div>
+      <div class="skill-item">Synthetic Panels</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">Contact</div>
+        <h2 class="contact-heading">
+          Building something<br><em>real?</em><br>Let's talk.
+        </h2>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link-row" href="https://linkedin.com/in/saksham-bansal4" target="_blank">
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">saksham-bansal4</div>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a class="contact-link-row" href="https://asknumen.com" target="_blank">
+          <div>
+            <div class="contact-link-label">Current Company</div>
+            <div class="contact-link-value">asknumen.com</div>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a class="contact-link-row" href="mailto:saksham@asknumen.com">
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">saksham@asknumen.com</div>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="f-name">Saksham Bansal</span>
+    <span class="f-note">Co-Founder &amp; CTO · Ask Numen · Delhi, India</span>
+  </footer>
+
+</body>
+</html>
